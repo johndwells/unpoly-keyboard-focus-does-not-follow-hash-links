@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="https://unpkg.com/unpoly/unpoly.css" />
+    <script src="https://unpkg.com/unpoly/unpoly.js"></script>
+
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: #000;
+        color: #fff;
+        padding: 8px 16px;
+        z-index: 100;
+      }
+      .skip-link:focus {
+        top: 0;
+      }
+      header {
+        background: #eee;
+        padding: 20px;
+      }
+      nav a {
+        margin-right: 20px;
+      }
+      main {
+        padding: 40px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- (1) Skip to content -->
+    <a href="#main-content" up-follow="false" class="skip-link"
+      >Skip to content</a
+    >
+
+    <!-- (2) Header -->
+    <header>
+      <strong>Logo</strong>
+      <nav>
+        <a href="#link1">Link 1</a>
+        <a href="#link2">Link 2</a>
+        <a href="#link3">Link 3</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- (3) Force vertical scroll for demo purposes -->
+      <br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+      <em>(forcing vertical height for demo purposes)</em>
+      <br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+
+      <!-- (4) Skip target -->
+      <div id="main-content" tabindex="-1">
+        <h1>Main content</h1>
+
+        <p>
+          This demo is reporting a bug present since Unpoly 3.11.0 and as of
+          3.12.0.
+        </p>
+        <p><strong>Demo instructions:</strong></p>
+        <ol>
+          <li>
+            Resize browser so that
+            <strong>Main content</strong> is "below the fold"
+          </li>
+          <li>
+            Press <kbd>Tab</kbd> until the “Skip to content” link appears.
+          </li>
+          <li>Press <kbd>Enter</kbd> to activate it.</li>
+        </ol>
+        <p>
+          Expected: Keyboard focus should move to this
+          <code>&lt;main&gt;</code> element.
+        </p>
+        <p>Actual: The page "scrolls" here, but focus remains at the top.</p>
+        <p>
+          Pressing <kbd>Tab</kbd> again jumps back to the header links instead
+          of the below Call to Action button.
+        </p>
+
+        <!-- (5) CTA -->
+        <button>Call to Action</button>
+      </div>
+    </main>
+  </body>
+</html>
